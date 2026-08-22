@@ -103,6 +103,7 @@ Claude Code dispone además del agente persistente `.claude/agents/teralya-analy
 | Código | Nombre | Versión | Estado | Ubicación |
 |---|---|---|---|---|
 | OPS-01 | Activación y validación de staging | 1.3 | ▶ EN EJECUCIÓN | docs/OPS/OPS-01_v1.0_Activacion_Staging.md |
+| OPS-02 | Hoja de ruta de lanzamiento (catálogo real y cobro en vivo) | 1.0 | 🟡 PROPUESTA PARA EL CTO | docs/OPS/OPS-02_v1.0_Hoja_de_Ruta_Lanzamiento.md |
 
 Evidencias vigentes: `docs/OPS/OPS-01_Evidencias_Staging_2026-07-20.md`. El gate de pagos está en `docs/OPS/OPS-01_Pagos_Stripe_Connect_2026-07-24.md`.
 
