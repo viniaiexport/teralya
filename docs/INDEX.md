@@ -1,6 +1,6 @@
 # Índice Maestro de Documentación — Teralya
 
-**Versión 7.6 · 22 de agosto de 2026 · Puerta de entrada a la documentación oficial**
+**Versión 7.7 · 22 de agosto de 2026 · Puerta de entrada a la documentación oficial**
 
 Este índice identifica las fuentes normativas vigentes, los documentos actualmente en desarrollo y los bloqueos reales. Ningún documento histórico sustituye una versión posterior identificada aquí.
 
@@ -103,9 +103,9 @@ Claude Code dispone además del agente persistente `.claude/agents/teralya-analy
 | Código | Nombre | Versión | Estado | Ubicación |
 |---|---|---|---|---|
 | OPS-01 | Activación y validación de staging | 1.3 | ▶ EN EJECUCIÓN | docs/OPS/OPS-01_v1.0_Activacion_Staging.md |
-| OPS-02 | Hoja de ruta de lanzamiento: catálogo real y cobro en vivo | 1.0 | ▶ APROBADO Y EN EJECUCIÓN | docs/OPS/OPS-02_v1.0_Hoja_de_Ruta_Lanzamiento_Catalogo_y_Cobro.md |
+| OPS-02 | Hoja de ruta de lanzamiento: catálogo real y cobro en vivo | 1.1 | ▶ APROBADO Y EN EJECUCIÓN | docs/OPS/OPS-02_v1.0_Hoja_de_Ruta_Lanzamiento_Catalogo_y_Cobro.md |
 
-Evidencias vigentes: `docs/OPS/OPS-01_Evidencias_Staging_2026-07-20.md`. El gate de pagos está en `docs/OPS/OPS-01_Pagos_Stripe_Connect_2026-07-24.md`.
+Evidencias vigentes: `docs/OPS/OPS-01_Evidencias_Staging_2026-07-20.md`. El gate de pagos está en `docs/OPS/OPS-01_Pagos_Stripe_Connect_2026-07-24.md` y su avance de Track B en `docs/OPS/OPS-02_Evidencias_Track_B_2026-08-22.md`.
 
 ## Estado operativo real
 
@@ -137,7 +137,7 @@ Evidencias vigentes: `docs/OPS/OPS-01_Evidencias_Staging_2026-07-20.md`. El gate
 ### Bloqueos abiertos
 
 - **AI-01:** proveedor de IA, presupuesto, política RGPD de conversaciones, acceso a pedidos, herramientas autorizadas, permisos y escalado a soporte humano.
-- **Pagos:** recorrido Connect multi-bodega E2E, secretos live/test, onboarding live y datos fiscales de las Bodegas.
+- **Pagos:** PR #108 pendiente de merge/despliegue; recorrido final contra Stripe test en staging; onboarding live y datos fiscales de las Bodegas.
 - **Control Room:** conexión bidireccional ChatGPT-Claude y escritura real de Claude.
 - **Seguridad:** aprobación formal de límites y ventanas de autenticación y recuperación.
 - **Operación:** decisión del CEO ante cobro confirmado sin stock.

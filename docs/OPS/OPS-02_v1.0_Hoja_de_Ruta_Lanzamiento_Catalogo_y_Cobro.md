@@ -1,6 +1,6 @@
 # OPS-02 — Hoja de ruta de lanzamiento: catálogo real y cobro en vivo
 
-**Teralya · Versión 1.0 · 22/08/2026 · Estado: APROBADO POR CEO Y CTO**
+**Teralya · Versión 1.1 · 22/08/2026 · Estado: APROBADO POR CEO Y CTO · EN EJECUCIÓN**
 
 ## Objetivo
 
@@ -46,6 +46,19 @@ Track A se considera suficientemente maduro para apertura pública cuando el CEO
 | Separar secretos Stripe live/test | Pendiente para live | P0 |
 | Repetición de webhook sin duplicidades | Pendiente de evidencia final del recorrido | P0 |
 | Reembolso con reversión previa de transferencias y restitución única de stock | Pendiente de evidencia final | P0 |
+
+### Avance técnico verificado el 22/08/2026
+
+| Gate | Evidencia real | Estado |
+|---|---|---|
+| Recorrido multi-bodega con persistencia real | CI sobre PostgreSQL 16 y Redis 7: 45 archivos y 221 pruebas; cubre dos SubPedidos, dos transferencias, comisión, cinco documentos económicos, aislamiento por Bodega, dos reversiones, un reembolso y restitución única de stock | ✅ CERRADO EN ENTORNO CONTROLADO |
+| Webhook idempotente | Repetición concurrente y replay con distinto `event_id` no duplican líneas, SubPedidos, documentos, transferencias ni descuento de stock | ✅ CERRADO EN ENTORNO CONTROLADO |
+| Reversión y reembolso | La prueba E2E verifica reversión de ambas transferencias antes del reembolso, `total_repartido=0`, anulación de cinco documentos y segundo intento sin nueva reversión, reembolso ni reposición | ✅ CERRADO EN ENTORNO CONTROLADO |
+| Documentos económicos | Justificante de Comprador, dos liquidaciones y dos documentos de comisión; cada Bodega recibe solo los documentos de su SubPedido | ✅ CERRADO EN ENTORNO CONTROLADO |
+| Separación test/live | `STRIPE_MODE` explícito, validación de coherencia con `sk_test_`/`sk_live_` y rechazo de webhooks cuyo `livemode` no coincide | 🟡 IMPLEMENTADO EN PR #108; PENDIENTE DE MERGE Y DESPLIEGUE |
+| Stripe test real en staging | `https://staging.teralya.eu/health/ready` responde `ready`, pero el catálogo contiene 0 vinos y no hay dos Bodegas Connect test preparadas en la sesión de verificación | 🔴 PENDIENTE REAL |
+
+La evidencia detallada está en `docs/OPS/OPS-02_Evidencias_Track_B_2026-08-22.md`. Ningún resultado con gateway Stripe controlado se presenta como sustituto de la prueba final contra la API test de Stripe.
 
 ### B2 — Decisiones internas
 
