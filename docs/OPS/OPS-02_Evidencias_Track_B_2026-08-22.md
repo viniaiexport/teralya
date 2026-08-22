@@ -46,12 +46,13 @@ Conclusión: la infraestructura de staging sigue operativa y no existe evidencia
 
 ### CI con servicios reales
 
-Ejecución: https://github.com/irocadetogores/teralya/actions/runs/32569300675
+Ejecución final: https://github.com/irocadetogores/teralya/actions/runs/32569422618
 
 - PostgreSQL 16 y Redis 7: inicializados correctamente.
 - Esquema aprobado e incremental migrations: aplicados y reaplicados de forma idempotente.
 - Backend: 45 archivos y 221 pruebas aprobadas.
 - Lint y build backend: aprobados.
+- Audit de dependencias de producción: 0 vulnerabilidades; gate incorporado al workflow.
 - Contrato OpenAPI regenerado sin diferencias y validado.
 - Frontend: aprobado en https://github.com/irocadetogores/teralya/actions/runs/32569300666.
 - Infraestructura: aprobada en https://github.com/irocadetogores/teralya/actions/runs/32569300673.
