@@ -1,8 +1,8 @@
 # Índice Maestro de Documentación — Teralya
 
-**Versión 7.5 · 28 de julio de 2026 · Puerta de entrada a la documentación oficial**
+**Versión 7.6 · 22 de agosto de 2026 · Puerta de entrada a la documentación oficial**
 
-Este índice identifica las fuentes normativas vigentes, el documento actualmente en desarrollo y los bloqueos reales. Ningún documento histórico sustituye una versión posterior identificada aquí.
+Este índice identifica las fuentes normativas vigentes, los documentos actualmente en desarrollo y los bloqueos reales. Ningún documento histórico sustituye una versión posterior identificada aquí.
 
 ## CAP — Documentación funcional
 
@@ -103,6 +103,7 @@ Claude Code dispone además del agente persistente `.claude/agents/teralya-analy
 | Código | Nombre | Versión | Estado | Ubicación |
 |---|---|---|---|---|
 | OPS-01 | Activación y validación de staging | 1.3 | ▶ EN EJECUCIÓN | docs/OPS/OPS-01_v1.0_Activacion_Staging.md |
+| OPS-02 | Hoja de ruta de lanzamiento: catálogo real y cobro en vivo | 1.0 | ▶ APROBADO Y EN EJECUCIÓN | docs/OPS/OPS-02_v1.0_Hoja_de_Ruta_Lanzamiento_Catalogo_y_Cobro.md |
 
 Evidencias vigentes: `docs/OPS/OPS-01_Evidencias_Staging_2026-07-20.md`. El gate de pagos está en `docs/OPS/OPS-01_Pagos_Stripe_Connect_2026-07-24.md`.
 
@@ -113,26 +114,30 @@ Evidencias vigentes: `docs/OPS/OPS-01_Evidencias_Staging_2026-07-20.md`. El gate
 - Backend contract-first API-001 a API-056.
 - Frontend único para público, acceso, Comprador, Bodega, Administrador y sistema.
 - Pagos Stripe Connect, reparto multi-bodega y documentos económicos implementados en código.
-- Infraestructura de staging publicada y automatizada.
+- Infraestructura de staging publicada y automatizada con Caddy, Cloudflare y reconciliación Hetzner.
 - Versión móvil aceptada expresamente por el CEO en un teléfono real el 28/07/2026.
 - FE-001 a FE-008 cerrados en código y con el gate móvil P0 cerrado.
 - Contexto BIZ compartido y agente persistente de análisis integrados.
 - Gobierno futuro CFO/CTO aprobado en DLOG-0031.
+- Reverse proxy/TLS, aislamiento del origen, PostgreSQL/Redis no públicos y restauración de backup ya evidenciados; no deben reabrirse salvo regresión.
 
-### Documento actualmente en desarrollo
+### Documentos actualmente en desarrollo / ejecución
 
-**AI-01 — Asistente de IA para clientes.** Su primera fase define recomendación, comparación y ayuda de compra conectadas exclusivamente al catálogo real de Teralya. No se inicia implementación hasta cerrar proveedor, privacidad, presupuesto, permisos y arquitectura.
-
-OPS-01 continúa en paralelo como validación operativa del entorno y de pagos. ORG-01 continúa en paralelo como diseño del canal de coordinación entre agentes.
+- **AI-01 — Asistente de IA para clientes:** recomendación, comparación y ayuda de compra conectadas exclusivamente al catálogo real de Teralya. No se inicia implementación hasta cerrar proveedor, privacidad, presupuesto, permisos y arquitectura.
+- **OPS-01 — Activación y validación de staging:** cierre de pagos, Seguridad y gates externos.
+- **OPS-02 — Hoja de ruta de lanzamiento:** ejecuta en paralelo Track A de catálogo real y Track B de cobro en vivo.
+- **ORG-01 — Control Room:** diseño del canal de coordinación entre agentes.
 
 ### Siguiente paso obligatorio
 
-Completar la arquitectura funcional y técnica de AI-01 y, en paralelo, ejecutar el recorrido Stripe Connect multi-bodega en staging.
+1. **Track A:** habilitar onboarding controlado de Bodegas fundadoras y comenzar carga de catálogo real sin esperar a Stripe live.
+2. **Track B:** ejecutar y documentar el recorrido Stripe Connect multi-bodega E2E en staging y separar secretos test/live.
+3. Iniciar cuanto antes revisión legal/fiscal externa y recopilación de datos fiscales de Teralya y Bodegas.
 
 ### Bloqueos abiertos
 
 - **AI-01:** proveedor de IA, presupuesto, política RGPD de conversaciones, acceso a pedidos, herramientas autorizadas, permisos y escalado a soporte humano.
-- **Pagos:** recorrido Connect multi-bodega en staging, onboarding y datos fiscales de las Bodegas.
+- **Pagos:** recorrido Connect multi-bodega E2E, secretos live/test, onboarding live y datos fiscales de las Bodegas.
 - **Control Room:** conexión bidireccional ChatGPT-Claude y escritura real de Claude.
 - **Seguridad:** aprobación formal de límites y ventanas de autenticación y recuperación.
 - **Operación:** decisión del CEO ante cobro confirmado sin stock.
@@ -141,4 +146,4 @@ Completar la arquitectura funcional y técnica de AI-01 y, en paralelo, ejecutar
 
 ## Regla de continuidad
 
-CAP manda sobre INF. Los cambios de arquitectura requieren ADR. Los cambios económicos, de pagos, cancelación, carrito o logística requieren decisión registrada. AI-01 no se incorporará al producto ni al código hasta que su alcance y dependencias estén cerrados documentalmente y aprobados. BIZ informa decisiones, pero no las sustituye.
+CAP manda sobre INF. Los cambios de arquitectura requieren ADR. Los cambios económicos, de pagos, cancelación, carrito o logística requieren decisión registrada. AI-01 no se incorporará al producto ni al código hasta que su alcance y dependencias estén cerrados documentalmente y aprobados. BIZ informa decisiones, pero no las sustituye. OPS-02 secuencia trabajo existente y no amplía el MVP.
