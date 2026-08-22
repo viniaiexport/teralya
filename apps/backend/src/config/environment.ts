@@ -7,7 +7,8 @@ const environmentSchema = z.object({
   REDIS_URL: z.string().min(1),
   PUBLIC_BASE_URL: z.url(),
   STRIPE_WEBHOOK_SECRET: z.string().min(16),
-  STRIPE_SECRET_KEY: z.string().min(8),
+  STRIPE_MODE: z.enum(['test', 'live']).default('test'),
+  STRIPE_SECRET_KEY: z.string().regex(/^sk_(test|live)_.+$/),
   STRIPE_CHECKOUT_SUCCESS_URL: z.url(),
   STRIPE_CHECKOUT_CANCEL_URL: z.url(),
   STRIPE_CHECKOUT_TTL_SECONDS: z.coerce.number().int().min(1800).max(86400).default(1800),
@@ -42,6 +43,10 @@ export type Environment = z.infer<typeof environmentSchema>;
 
 export function validateEnvironment(input: Record<string, unknown>): Environment {
   const environment=environmentSchema.parse(input);
+  const stripeKeyMode=environment.STRIPE_SECRET_KEY.startsWith('sk_live_')?'live':'test';
+  if(environment.STRIPE_MODE!==stripeKeyMode){
+    throw new Error(`STRIPE_MODE=${environment.STRIPE_MODE} no coincide con STRIPE_SECRET_KEY (${stripeKeyMode}).`);
+  }
   if((environment.OBJECT_STORAGE_ACCESS_KEY_ID===undefined)!==(environment.OBJECT_STORAGE_SECRET_ACCESS_KEY===undefined)){
     throw new Error('Las credenciales de object storage deben configurarse juntas.');
   }
